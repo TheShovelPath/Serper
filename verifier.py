@@ -8,10 +8,11 @@ CHAMPS = ["siren", "nom", "code_postal", "ville", "rang", "titre", "categorie",
 MAX = int(os.getenv("MAX_REQUETES") or 20)
 DUREE_MAX = 5 * 3600  # arrêt propre avant la limite de 6 h de GitHub
 
-cles = [(i, os.environ[f"SERPER_KEY_{i}"].strip()) for i in range(1, 7)
-        if os.getenv(f"SERPER_KEY_{i}", "").strip()]
+# Un seul secret : clés séparées par des virgules, espaces ou retours à la ligne
+brut = os.getenv("SERPER_KEYS", "").replace(",", " ").replace(";", " ").split()
+cles = list(enumerate(dict.fromkeys(brut), 1))
 if not cles:
-    sys.exit("Aucune clé : ajoutez les secrets SERPER_KEY_1 à SERPER_KEY_6.")
+    sys.exit("Aucune clé : ajoutez le secret SERPER_KEYS.")
 
 tour = 0
 
