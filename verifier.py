@@ -73,7 +73,8 @@ with open(SORTIE, "a", newline="", encoding="utf-8") as f:
             w.writerow({**base, "rang": rang, "titre": p.get("title"),
                         "categorie": p.get("category") or p.get("type"),
                         "adresse": p.get("address"), "telephone": p.get("phoneNumber"),
-                        "site": p.get("website"), "note": p.get("rating"),
+                        # les liens google.com/goto sont inutilisables
+                        "site": "" if "google.com/goto" in (p.get("website") or "") else p.get("website"), "note": p.get("rating"),
                         "nb_avis": p.get("ratingCount"), "cid": p.get("cid")})
         if not lieux:
             w.writerow({**base, "rang": 0})
