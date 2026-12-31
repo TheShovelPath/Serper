@@ -1,0 +1,41 @@
+name: Verification Serper
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Nombre d'agences à traiter"
+        default: "20"
+permissions:
+  contents: write
+concurrency: serper
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recherche
+        run: python3 -u verifier.py
+        env:
+          MAX_REQUETES: ${{ inputs.max }}
+          SERPER_KEY_1: ${{ secrets.SERPER_KEY_1 }}
+          SERPER_KEY_2: ${{ secrets.SERPER_KEY_2 }}
+          SERPER_KEY_3: ${{ secrets.SERPER_KEY_3 }}
+          SERPER_KEY_4: ${{ secrets.SERPER_KEY_4 }}
+          SERPER_KEY_5: ${{ secrets.SERPER_KEY_5 }}
+          SERPER_KEY_6: ${{ secrets.SERPER_KEY_6 }}
+      - name: Sauvegarder les résultats
+        if: always()
+        run: |
+          [ -f resultats.csv ] || exit 0
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add resultats.csv
+          git diff --cached --quiet || (git commit -m "resultats serper" && git pull --rebase && git push)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultats
+          path: resultats.csv
+          if-no-files-found: ignore
+
