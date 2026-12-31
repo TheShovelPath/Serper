@@ -18,12 +18,7 @@ jobs:
         run: python3 -u verifier.py
         env:
           MAX_REQUETES: ${{ inputs.max }}
-          SERPER_KEY_1: ${{ secrets.SERPER_KEY_1 }}
-          SERPER_KEY_2: ${{ secrets.SERPER_KEY_2 }}
-          SERPER_KEY_3: ${{ secrets.SERPER_KEY_3 }}
-          SERPER_KEY_4: ${{ secrets.SERPER_KEY_4 }}
-          SERPER_KEY_5: ${{ secrets.SERPER_KEY_5 }}
-          SERPER_KEY_6: ${{ secrets.SERPER_KEY_6 }}
+          SERPER_KEYS: ${{ secrets.SERPER_KEYS }}
       - name: Sauvegarder les résultats
         if: always()
         run: |
@@ -38,4 +33,3 @@ jobs:
           name: resultats
           path: resultats.csv
           if-no-files-found: ignore
-
